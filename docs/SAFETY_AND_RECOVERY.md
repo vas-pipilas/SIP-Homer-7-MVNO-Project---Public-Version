@@ -151,3 +151,16 @@ The common rules are:
 - make partial completion explicit;
 - do not automatically destroy a successful earlier step just because a later step failed;
 - fail closed when a mandatory safety prerequisite is unavailable.
+
+## KPI delivery and recovery extension
+
+A write to a historical analytics target is not a routine deployment or restore operation. The platform separates source eligibility, a canonical calculation, the prior receipt, send intent, physical field identity/type/value and consumer acceptance.
+
+- Durable matching fields are reused, not sent again.
+- Missing fields may be admitted under exact source evidence and authorized writer custody.
+- Unresolved sends remain quarantined pending independent validation.
+- Conflicting existing values require a separately authorized correction contract.
+- Recovery preserves prior accepted outputs and regular scheduled work; bounded operations are restartable rather than blindly repeated.
+- Validate proposed configuration through the canonical owner before changing it, and verify natural cycles after authorized installation.
+
+See [the pipeline recovery case study](case-studies/verified-pipeline-recovery.md) and [the current KPI architecture](KPI_PLATFORM.md).

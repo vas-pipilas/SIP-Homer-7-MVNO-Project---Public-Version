@@ -27,7 +27,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m py_compile tools/public_safety_scan.py
+          while IFS= read -r -d '' file; do
+            python3 -m py_compile "$file"
+          done < <(find tools examples tests -type f -name '*.py' -print0)
+
+      - name: Synthetic KPI and scanner tests
+        run: python3 -m unittest discover -s tests -v
 
       - name: Publication safety scan
         run: python3 tools/public_safety_scan.py

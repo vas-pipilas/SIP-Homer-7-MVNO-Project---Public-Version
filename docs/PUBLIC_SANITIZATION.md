@@ -42,7 +42,7 @@ Use consistent documentation-only replacements:
 | Admin user | `admin@example.net` |
 | Database role | `sip_monitor` or another generic least-privilege role |
 | Database | `sip_capture` / `app_config` where a generic name is sufficient |
-| Addressing | RFC documentation ranges or clearly fictional private ranges |
+| Addressing | RFC 5737 and IPv6 documentation ranges (loopback only for local examples) |
 | Shared storage | `/srv/example/trace-archive` |
 
 Examples must remain internally consistent within each script/document, but do not need to preserve production numbering or topology.
@@ -60,7 +60,11 @@ When adapting code from the private project:
 7. Do not publish historical secrets merely because they are no longer active.
 8. Keep password handling demonstrations generic and never include real hashes from production.
 9. Use generic role/account names in SQL examples.
-10. Run a final repository-wide privacy review before merging the refresh branch into `main`.
+10. Run a final repository-wide privacy review **before any public Git object, branch or pull request is created**. A public draft is still public. Never use a private commit as a parent of a public commit.
+
+Prefer clean-room summaries and independently authored synthetic implementations for new showcase features, not a private-tree export with a few substitutions. Do not copy dashboard exports, screenshots, raw query output, evidence archives or production test fixtures. Generic names and counts must be invented rather than reversible aliases for actual relationships or identifiers. Do not publish a private denylist, internal ticket references or source commit identities in publication metadata.
+
+Use only reviewed text artifacts for the showcase. Automated scanning is a backstop, not proof of confidentiality: unknown names, topology relationships, operational incident details and contextual identifiers require a manual review of the complete candidate and its publication metadata.
 
 ## Public architecture rule
 
@@ -83,7 +87,7 @@ This prevents accidental leakage through details that are easy to overlook, such
 
 ## Final review checklist
 
-Before merging a public refresh:
+Before uploading or merging a public refresh:
 
 - [ ] no real organization/provider/customer names;
 - [ ] no real site names or topology identifiers;
@@ -94,4 +98,6 @@ Before merging a public refresh:
 - [ ] no production logs copied verbatim;
 - [ ] no production storage endpoints;
 - [ ] examples are explicitly fictional/generic;
+- [ ] no private ancestry, commit metadata, screenshots, dashboard exports, or private evidence artifacts;
+- [ ] candidate contents, filenames, links and commit message have been reviewed before any public write;
 - [ ] README accurately states that the repository is sanitized and curated.

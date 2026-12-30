@@ -2,7 +2,13 @@
 
 This document describes the **engineering architecture demonstrated by the public portfolio edition**. Names, counts, addressing and topology details are intentionally generalized and do not describe the live production environment.
 
-## High-level data flow
+## Latest extension: an end-to-end KPI platform
+
+The original paths described below remain useful. The analytics branch now includes explicit source closure, canonical registered KPI calculation, controlled typed delivery into InfluxDB, independent readback and certified long-range aggregation for Grafana.
+
+[Read the current KPI architecture, flowchart and modularity contract](KPI_PLATFORM.md). Capture sources are registry-driven; receiver persistence, metric eligibility, publication and consumption are separate checkpoints. This description deliberately does not specify actual production cardinality, topology or scheduling.
+
+## High-level data flow (operations toolkit foundation)
 
 ```text
 +---------------------+       +---------------------+
@@ -79,7 +85,9 @@ Representative capabilities include:
 - hourly call statistics;
 - Answer Seizure Rate and setup-delay metrics;
 - failure-rate analysis;
-- historical trend views;
+- historical trend views with adaptive Grafana resolution;
+- source-scoped early/full evidence and missing-only repair;
+- certified multi-resolution aggregation and typed storage verification;
 - interconnect/SBC route classification;
 - traffic breakdown by direction, site and generic carrier grouping;
 - ingestion freshness checks;
